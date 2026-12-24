@@ -28,6 +28,13 @@ jobs:
         run: python -B -m unittest discover -s . -p test_tool.py -v
       - name: Validate standalone source and documentation
         run: python -B scripts/validate_release.py
+      - name: Validate standalone source with ASCII locale and explicit encodings
+        env:
+          LC_ALL: C
+          PYTHONUTF8: '0'
+          PYTHONCOERCECLOCALE: '0'
+          PYTHONWARNDEFAULTENCODING: '1'
+        run: python -B -W error::EncodingWarning scripts/validate_release.py
       - name: Run README synthetic examples and CLI checks
         run: python -B scripts/run_readme_checks.py
       - name: Confirm tests did not modify tracked files
